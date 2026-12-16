@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0.9809 0.0025 228.7836;
+  --foreground: 0.3211 0 0;
+  --card: 1 0 0;
+  --card-foreground: 0.3211 0 0;
+  --popover: 1 0 0;
+  --popover-foreground: 0.3211 0 0;
+  --primary: 0.8677 0.0735 7.0855;
+  --primary-foreground: 0.25 0.015 15;
+  --secondary: 0.8148 0.0819 225.7537;
+  --secondary-foreground: 0.27 0.025 230;
+  --muted: 0.95 0.006 228;
+  --muted-foreground: 0.5 0.012 250;
+  --accent: 0.95 0.04 350;
+  --accent-foreground: 0.3 0.03 350;
+  --destructive: 0.58 0.19 25;
+  --destructive-foreground: 1 0 0;
+  --success: 0.56 0.1 165;
+  --success-foreground: 1 0 0;
+  --border: 0.91 0.008 240;
+  --input: 0.88 0.01 240;
+  --ring: 0.64 0.12 350;
+  --chart-1: 0.62 0.13 2;
+  --chart-2: 0.68 0.09 220;
+  --chart-3: 0.86 0.012 240;
+  --chart-grid: 0.92 0.006 240;
+  --radius: 0.5rem;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --background: 0.21 0.012 260;
+  --foreground: 0.94 0.006 260;
+  --card: 0.25 0.012 260;
+  --card-foreground: 0.94 0.006 260;
+  --popover: 0.27 0.012 260;
+  --popover-foreground: 0.94 0.006 260;
+  --primary: 0.8 0.09 7;
+  --primary-foreground: 0.22 0.02 15;
+  --secondary: 0.5 0.08 225;
+  --secondary-foreground: 0.97 0.01 225;
+  --muted: 0.3 0.012 260;
+  --muted-foreground: 0.72 0.012 260;
+  --accent: 0.33 0.03 350;
+  --accent-foreground: 0.96 0.01 350;
+  --destructive: 0.68 0.17 25;
+  --destructive-foreground: 0.2 0.02 25;
+  --success: 0.74 0.11 165;
+  --success-foreground: 0.2 0.02 165;
+  --border: 0.34 0.012 260;
+  --input: 0.38 0.012 260;
+  --ring: 0.8 0.09 7;
+  --chart-1: 0.76 0.11 2;
+  --chart-2: 0.72 0.08 220;
+  --chart-3: 0.42 0.012 260;
+  --chart-grid: 0.32 0.012 260;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  .skeleton {
+    @apply animate-pulse rounded-md bg-muted;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+@layer components {
+  .app-sidebar {
+    @apply fixed inset-y-0 left-0 z-30 flex w-60 flex-col border-r bg-card;
+  }
+  .app-main {
+    @apply ml-60 min-h-screen;
+  }
+  [data-sidebar='collapsed'] .app-sidebar {
+    @apply w-16;
+  }
+  [data-sidebar='collapsed'] .app-main {
+    @apply ml-16;
+  }
+  [data-sidebar='collapsed'] .sidebar-text {
+    @apply sr-only;
+  }
+  [data-sidebar='collapsed'] .sidebar-item {
+    @apply justify-center px-0;
+  }
+
+  @media (max-width: 767px) {
+    .app-sidebar,
+    [data-sidebar='collapsed'] .app-sidebar {
+      @apply static h-auto w-full flex-row flex-wrap items-center gap-x-2 gap-y-1 border-b border-r-0 px-4 py-2;
+    }
+    .app-main,
+    [data-sidebar='collapsed'] .app-main {
+      @apply ml-0;
+    }
+    [data-sidebar='collapsed'] .sidebar-text {
+      @apply not-sr-only;
+    }
+    [data-sidebar='collapsed'] .sidebar-item {
+      @apply justify-start px-3;
+    }
+  }
+}
